@@ -1,0 +1,26 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\courses;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<courses>
+ */
+class CoursesFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'course_name' => fake()->sentence(3),
+            'course_link' => fake()->url(),
+            'description' => fake()->paragraph(),
+            'status' => fake()->randomElement(['Done', 'In Progress', 'Not Started']),];
+    }
+}

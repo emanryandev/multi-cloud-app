@@ -1,0 +1,204 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Courses API Documentation",
+        "description": "Courses API Documentation",
+        "contact": {
+            "email": "admin@z-chain.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Local API Server"
+        }
+    ],
+    "paths": {
+        "/api/courses": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "الحصول على قائمة الكورسات",
+                "description": "استرجاع جميع الكورسات مع إمكانية الفلترة بحالة الكورس",
+                "operationId": "getCoursesList",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "حالة الكورس للفلترة (مثال: active, inactive)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "تم استرجاع البيانات بنجاح"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "إنشاء كورس جديد",
+                "description": "يستقبل بيانات الكورس الجديد ويقوم بحفظها في قاعدة البيانات",
+                "operationId": "storeCourse",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "title"
+                                ],
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Mastering Laravel"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "شرح متقدم لبناء APIs"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "active"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "تم إنشاء الكورس بنجاح"
+                    },
+                    "422": {
+                        "description": "خطأ في التحقق من صحة البيانات (Validation Error)"
+                    }
+                }
+            }
+        },
+        "/api/courses/{id}": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "عرض تفاصيل كورس معين",
+                "description": "Display the specified resource.",
+                "operationId": "getCourseById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "رقم الكورس (ID)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "تمت العملية بنجاح"
+                    },
+                    "404": {
+                        "description": "الكورس غير موجود"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "تحديث بيانات كورس",
+                "description": "تحديث كل أو بعض بيانات كورس معين عن طريق الـ ID",
+                "operationId": "updateCourse",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "رقم الكورس (ID)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Mastering Laravel 11"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "شرح محدث للإصدار الجديد"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "inactive"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "تم التحديث بنجاح"
+                    },
+                    "404": {
+                        "description": "الكورس غير موجود"
+                    },
+                    "422": {
+                        "description": "خطأ في التحقق من صحة البيانات"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "حذف كورس",
+                "description": "حذف كورس من قاعدة البيانات باستخدام الـ ID",
+                "operationId": "deleteCourse",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "رقم الكورس (ID)",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "تم الحذف بنجاح"
+                    },
+                    "404": {
+                        "description": "الكورس غير موجود"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Courses",
+            "description": "Courses"
+        }
+    ]
+}
