@@ -6,7 +6,7 @@ logic and an API resource for responses.
 
 ## Architecture
 
-![Courses API request flow](docs/diagrams/multicloud_courses_api.png)
+<p align="center"><img src="docs/diagrams/multicloud_courses_api.png" alt="Courses API request flow" width="456"></p>
 
 ## API
 
